@@ -19,7 +19,7 @@ measurable weaknesses that make its pass/fail stamp unreliable:
 | W2 | Pass/fail flips with reviewer choice | Same 137 final replies: reviewer set A 90.5% (pass), set B 88.3% (fail); κ = 0.23 |
 | W3 | Gate uses the point estimate | Passed at 89.4% with 95% CI [84.4, 94.4] straddling the 90% bar |
 | W4 | Blinding is an instruction ("don't open other files"), not enforced | Reviewers share one folder with other reviewers' verdicts |
-| W5 | One model family tunes the prompt, writes scenarios and judges | Documented by the upstream author |
+| W5 | One model family tunes the prompt, writes scenarios and judges (roles are split, but tuner and judges share the same blind spots) | Documented by the upstream author |
 | W6 | English/Chinese only; multi-turn transcripts hard-code Chinese labels | Korean pilot needed a hand-written bank and wrapper |
 | W7 | No custody: a score cannot be traced to exact persona/scenario/verdict bytes | No hash manifest |
 
