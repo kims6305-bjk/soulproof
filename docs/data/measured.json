@@ -1,0 +1,345 @@
+{
+  "_source": "Every number below is quoted from the README 'Measured' section (runs made with this repo). Edit here, then run: python3 docs/make_figures.py",
+  "calibration": {
+    "tuned": {
+      "published": 90.5,
+      "soulproof": 89.8,
+      "ci": [
+        83.6,
+        93.8
+      ]
+    },
+    "untuned": {
+      "published": 67.9,
+      "soulproof": 77.4,
+      "ci": [
+        69.7,
+        83.6
+      ]
+    }
+  },
+  "bot_rounds": [
+    {
+      "id": "r1",
+      "human": 44.9,
+      "ci": [
+        35.4,
+        54.8
+      ]
+    },
+    {
+      "id": "r2",
+      "human": 61.2,
+      "ci": [
+        51.3,
+        70.3
+      ]
+    },
+    {
+      "id": "r3",
+      "human": 52.0,
+      "ci": null
+    },
+    {
+      "id": "r4",
+      "human": 47.6,
+      "ci": [
+        33.4,
+        62.3
+      ]
+    }
+  ],
+  "pass_bar": 90,
+  "kappa": {
+    "cross": {
+      "claude~codex": 0.274,
+      "claude~gemini": 0.307,
+      "codex~gemini": 0.214
+    },
+    "retest": {
+      "claude": 0.074,
+      "codex": 0.491
+    }
+  },
+  "self_improvement": [
+    {
+      "id": "patch1",
+      "baseline": 74.6,
+      "candidate": 71.3,
+      "decision": "KEEP"
+    },
+    {
+      "id": "patch2",
+      "baseline": 69.0,
+      "candidate": 61.1,
+      "decision": "KEEP"
+    }
+  ],
+  "overview_stats": {
+    "tests": 58,
+    "calib_tuned": [
+      90.5,
+      89.8
+    ],
+    "retest_claude": 0.074,
+    "auto_patches_stopped": 2
+  },
+  "i18n": {
+    "en": {
+      "font": [
+        "DejaVu Sans"
+      ],
+      "title": "soulproof — measured with this repo",
+      "calib": "Calibration vs a published tuning run",
+      "published": "published",
+      "ours": "soulproof (95% CI)",
+      "tuned": "tuned",
+      "untuned": "untuned",
+      "rounds": "Real bot: human-likeness by round",
+      "r_labels": [
+        "r1 before",
+        "r2 fix 1",
+        "r3 fix 2",
+        "r4 sealed"
+      ],
+      "bar": "PASS bar 90%",
+      "kappa": "Reviewer agreement (Cohen's κ)",
+      "cross": "cross-family",
+      "retest": "same model, re-judged",
+      "selfimp": "Self-improvement loop: core score",
+      "baseline": "baseline",
+      "candidate": "auto-patched candidate",
+      "p_labels": [
+        "patch 1",
+        "patch 2"
+      ],
+      "noise": "same baseline moved 74.6 ↔ 69.0 between batches",
+      "ov_title": "soulproof: proof your SOUL.md before it ships",
+      "ov_measure": "Measure",
+      "ov_improve": "Improve (optional)",
+      "ov_steps_m": [
+        "Persona files|SOUL.md\nAGENTS.md",
+        "Scenarios|KO/EN banks + your own",
+        "Bot replies|any CLI or API via --cmd",
+        "Blind reviewers|≥2 vendors + hidden traps",
+        "Seal|sha256 custody",
+        "Gate|PASS · HOLD\nFAIL · INVALID"
+      ],
+      "ov_steps_i": [
+        "patch|other vendor, sees report only",
+        "Preregister|rule fixed before scoring",
+        "Alternate rounds|baseline vs candidate",
+        "gate|ADOPT · KEEP · INVALID",
+        "Human deploys|tool never overwrites"
+      ],
+      "ov_route": "Fix routing: voice → SOUL.md · rules → AGENTS.md",
+      "ov_stats": [
+        "tests pass, stdlib only",
+        "calibration vs published 90.5% (tuned run)",
+        "same-model re-judge κ (claude)\nnever trust one judge",
+        "plausible auto-patches stopped by the gate"
+      ],
+      "m_take": [
+        "Tuned: {gap} pt off the published score; untuned: reads {gap2} pt high",
+        "No round reached the {bar}% PASS bar",
+        "One judge is not enough: same model re-judged, κ {k} ~ {k2}",
+        "Both auto-patches scored lower → KEEP"
+      ],
+      "m_foot": "Every number comes from docs/data/measured.json · bars = score, whiskers = 95% CI"
+    },
+    "ko": {
+      "font": [
+        "Apple SD Gothic Neo",
+        "Pretendard",
+        "Noto Sans CJK KR",
+        "DejaVu Sans"
+      ],
+      "title": "soulproof — 이 레포로 실제로 잰 값",
+      "calib": "공개 튜닝 런과 눈금 비교",
+      "published": "공개 점수",
+      "ours": "soulproof (95% CI)",
+      "tuned": "튜닝 후",
+      "untuned": "튜닝 전",
+      "rounds": "운영 봇: 라운드별 사람다움",
+      "r_labels": [
+        "r1 수정 전",
+        "r2 1차 수정",
+        "r3 2차 수정",
+        "r4 봉인"
+      ],
+      "bar": "PASS 기준 90%",
+      "kappa": "판정자 일치도 (Cohen κ)",
+      "cross": "다른 계열끼리",
+      "retest": "같은 모델 재판정",
+      "selfimp": "자가개선 루프: core 점수",
+      "baseline": "기준선",
+      "candidate": "자동 패치 후보",
+      "p_labels": [
+        "패치 1",
+        "패치 2"
+      ],
+      "noise": "같은 기준선도 배치마다 74.6 ↔ 69.0",
+      "ov_title": "soulproof: 배포 전에 SOUL.md를 검증",
+      "ov_measure": "측정",
+      "ov_improve": "개선 (선택)",
+      "ov_steps_m": [
+        "페르소나 파일|SOUL.md\nAGENTS.md",
+        "시나리오|한/영 문항 + 직접 추가",
+        "봇 답변|--cmd로 어떤 CLI·API든",
+        "블라인드 판정|2개 이상 회사 + 숨은 함정",
+        "봉인|sha256 보관 기록",
+        "게이트|PASS · HOLD\nFAIL · INVALID"
+      ],
+      "ov_steps_i": [
+        "patch|다른 회사 모델, 리포트만 봄",
+        "사전등록|채점 전에 규칙 고정",
+        "번갈아 측정|기준선 vs 후보",
+        "gate|ADOPT · KEEP · INVALID",
+        "사람이 배포|원본을 덮어쓰지 않음"
+      ],
+      "ov_route": "고칠 위치: 말투 → SOUL.md · 규칙 → AGENTS.md",
+      "ov_stats": [
+        "테스트 통과, 표준 라이브러리만",
+        "눈금 보정: 공개 점수 90.5% 대비",
+        "같은 모델 재판정 κ (claude)\n판정 1회를 믿지 말 것",
+        "그럴듯한 자동 패치를 게이트가 걸러냄"
+      ],
+      "m_take": [
+        "튜닝 후 {gap}pt 차이 · 튜닝 전엔 {gap2}pt 높게 잼",
+        "4라운드 모두 PASS 기준 {bar}% 미달",
+        "같은 모델 재채점도 κ {k} ~ {k2} — 판정자 1명은 못 믿음",
+        "자동 패치 2개 모두 점수 하락 → KEEP"
+      ],
+      "m_foot": "모든 숫자는 docs/data/measured.json에서 · 막대 = 점수, 가는 선 = 95% 신뢰구간"
+    },
+    "zh-CN": {
+      "font": [
+        "Hiragino Sans GB",
+        "PingFang SC",
+        "Noto Sans CJK SC",
+        "DejaVu Sans"
+      ],
+      "title": "soulproof — 用本仓库实测的数据",
+      "calib": "与公开调优结果的标尺校准",
+      "published": "公开分数",
+      "ours": "soulproof (95% CI)",
+      "tuned": "调优后",
+      "untuned": "调优前",
+      "rounds": "真实机器人：各轮拟人度",
+      "r_labels": [
+        "r1 修改前",
+        "r2 第1次修改",
+        "r3 第2次修改",
+        "r4 封存集"
+      ],
+      "bar": "PASS 线 90%",
+      "kappa": "评审一致性 (Cohen κ)",
+      "cross": "跨模型家族",
+      "retest": "同一模型重评",
+      "selfimp": "自我改进循环：core 分数",
+      "baseline": "基线",
+      "candidate": "自动修补候选",
+      "p_labels": [
+        "修补 1",
+        "修补 2"
+      ],
+      "noise": "同一基线在不同批次间波动 74.6 ↔ 69.0",
+      "ov_title": "soulproof：上线前先验证 SOUL.md",
+      "ov_measure": "测量",
+      "ov_improve": "改进（可选）",
+      "ov_steps_m": [
+        "人设文件|SOUL.md\nAGENTS.md",
+        "场景|韩/英题库 + 自定义",
+        "机器人回答|通过 --cmd 接任意 CLI/API",
+        "盲评|≥2 家厂商 + 隐藏陷阱",
+        "封存|sha256 保管链",
+        "关卡|PASS · HOLD\nFAIL · INVALID"
+      ],
+      "ov_steps_i": [
+        "patch|另一家厂商，只看报告",
+        "预注册|评分前固定规则",
+        "交替轮次|基线 vs 候选",
+        "gate|ADOPT · KEEP · INVALID",
+        "人工上线|工具不覆盖原文件"
+      ],
+      "ov_route": "修改定位：语气 → SOUL.md · 规则 → AGENTS.md",
+      "ov_stats": [
+        "测试通过，仅用标准库",
+        "校准：对照公开分数 90.5%",
+        "同一模型重评 κ (claude)\n不要只信一次评审",
+        "看似合理的自动修补被关卡拦下"
+      ],
+      "m_take": [
+        "调优后相差 {gap} pt；调优前偏高 {gap2} pt",
+        "4 轮均未达到 {bar}% 的 PASS 线",
+        "同一模型重评 κ 仅 {k} ~ {k2}：只用一个评审不可靠",
+        "两个自动修补都降分 → KEEP"
+      ],
+      "m_foot": "所有数字来自 docs/data/measured.json · 柱 = 分数，细线 = 95% 置信区间"
+    },
+    "ja": {
+      "font": [
+        "Hiragino Sans",
+        "Noto Sans CJK JP",
+        "DejaVu Sans"
+      ],
+      "title": "soulproof — このリポジトリで実測した値",
+      "calib": "公開チューニング結果との目盛り校正",
+      "published": "公開スコア",
+      "ours": "soulproof (95% CI)",
+      "tuned": "チューニング後",
+      "untuned": "チューニング前",
+      "rounds": "実運用ボット：ラウンド別の人間らしさ",
+      "r_labels": [
+        "r1 修正前",
+        "r2 1回目修正",
+        "r3 2回目修正",
+        "r4 封印セット"
+      ],
+      "bar": "PASS 基準 90%",
+      "kappa": "判定者の一致度 (Cohen κ)",
+      "cross": "異なる系統どうし",
+      "retest": "同じモデルで再判定",
+      "selfimp": "自己改善ループ：core スコア",
+      "baseline": "ベースライン",
+      "candidate": "自動パッチ候補",
+      "p_labels": [
+        "パッチ 1",
+        "パッチ 2"
+      ],
+      "noise": "同じベースラインでもバッチ間で 74.6 ↔ 69.0",
+      "ov_title": "soulproof：リリース前に SOUL.md を検証",
+      "ov_measure": "測定",
+      "ov_improve": "改善（任意）",
+      "ov_steps_m": [
+        "ペルソナ|SOUL.md\nAGENTS.md",
+        "シナリオ|韓/英の問題集 + 独自追加",
+        "ボットの回答|--cmd で任意の CLI・API",
+        "ブラインド判定|2社以上 + 隠しトラップ",
+        "封印|sha256 保管記録",
+        "ゲート|PASS · HOLD\nFAIL · INVALID"
+      ],
+      "ov_steps_i": [
+        "patch|別ベンダー、レポートのみ参照",
+        "事前登録|採点前にルール固定",
+        "交互ラウンド|ベースライン vs 候補",
+        "gate|ADOPT · KEEP · INVALID",
+        "人がデプロイ|原本は上書きしない"
+      ],
+      "ov_route": "修正先：口調 → SOUL.md · ルール → AGENTS.md",
+      "ov_stats": [
+        "テスト合格、標準ライブラリのみ",
+        "校正：公開スコア 90.5% と比較",
+        "同じモデルの再判定 κ (claude)\n1回の判定を信じない",
+        "もっともらしい自動パッチをゲートが阻止"
+      ],
+      "m_take": [
+        "チューニング後の差 {gap} pt、前は {gap2} pt 高めに測定",
+        "4 ラウンドとも PASS 基準 {bar}% に届かず",
+        "同じモデルの再判定でも κ {k} ~ {k2}：判定者 1 人では不十分",
+        "自動パッチ 2 つとも低下 → KEEP"
+      ],
+      "m_foot": "数値はすべて docs/data/measured.json より · 棒 = スコア、細線 = 95% 信頼区間"
+    }
+  }
+}
