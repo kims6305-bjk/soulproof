@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "soulproof"
+version = "0.1.0"
+description = "Proof your SOUL.md before it ships."
+requires-python = ">=3.9"
+license = {text = "MIT"}
+dependencies = []
+
+[project.scripts]
+soulproof = "soulproof.cli:main"
+sproof = "soulproof.cli:main"
+
+[tool.setuptools]
+packages = ["soulproof"]
+
+[tool.setuptools.package-data]
+soulproof = ["langpacks/*.json", "assets/*", "assets/demo/*", "assets/demo/persona/*"]
