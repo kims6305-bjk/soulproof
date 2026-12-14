@@ -23,7 +23,7 @@ def _tail(text, n=2):
     return " ".join(text.split()[-n:])
 
 
-def lint_replies(items, pack, share=0.125):
+def lint_replies(items, pack, share=0.125, move_share=0.2):
     """items: list of (sample, reply_text). Returns dict of metrics + leads."""
     texts = [t for _, t in items]
     n = len(texts) or 1
@@ -53,6 +53,9 @@ def lint_replies(items, pack, share=0.125):
     for t in texts:
         w = t.split()
         grams.update({" ".join(w[i:i + 3]) for i in range(len(w) - 2)})
+    # moves: one habit in changing words ("무슨 일 있어?" / "왜 그래?" ...) that no exact-phrase count adds up
+    moves = {k: sum(1 for t in texts if re.search(rx, t, re.I | re.M)) / float(n)
+             for k, rx in pack.get("moves", {}).items()}
     rep = [(g, c / float(n)) for g, c in grams.most_common(50) if c / float(n) > share and c > 1]
     top = lambda c: [(k, round(v / float(n), 3)) for k, v in c.most_common(5)]
     rates = {"stock_closer": stock_close / float(n), "stock_opener": stock_open / float(n),
@@ -65,13 +68,16 @@ def lint_replies(items, pack, share=0.125):
             leads.append("'%s' starts/ends %.0f%% of replies" % (k, 100 * v))
     for g, v in rep:
         leads.append("phrase '%s' repeats in %.0f%% of replies" % (g, 100 * v))
+    for k, v in sorted(moves.items(), key=lambda x: -x[1]):
+        if v >= move_share:
+            leads.append("move '%s' in %.0f%% of replies (same habit, different words)" % (k, 100 * v))
     if wsm:
         leads.append("writing-system mismatch in %d replies (%s)" % (len(wsm), ",".join(wsm[:5])))
     return {"n": len(texts),
             "length": {"min": min(lens) if lens else 0, "median": _pct(lens, 0.5),
                        "p90": _pct(lens, 0.9), "max": max(lens) if lens else 0},
             "top_openers": top(openers), "top_closers": top(closers), "rates": rates,
-            "repeated_phrases": rep, "writing_system_mismatch": wsm, "leads": leads}
+            "repeated_phrases": rep, "moves": {k: round(v, 3) for k, v in moves.items()}, "writing_system_mismatch": wsm, "leads": leads}
 
 
 def probe_similarity(samples):

@@ -55,6 +55,7 @@ python3 -m soulproof review $W r1 --runner cmd \
 python3 -m soulproof score $W r1                             # 게이트 + report.md
 ```
 프롬프트를 고친 뒤 `r2`로 다시 돌리고 `compare $W r1 r2 --by-family`로 같은 시나리오 기준 전후 비교(판정 계열별 검정 포함, 반복 라운드는 `r1,r3`처럼 묶음).
+사람 블라인드 확인: `human $W r2 --against r1`이 오프라인 페이지 1개(블라인드 짝 20 + 단일 답 20)를 만들고, `human $W r2 --answers result.json`이 채점해 사람과 AI 판정이 갈린 곳을 보여줍니다.
 마지막에 `generate ... --final`로 한 번도 쓰지 않은 봉인 세트로 최종 확인합니다.
 코딩 에이전트용 절차는 [`SKILL.md`](SKILL.md), 설계 문서는 [`PRD/`](PRD/).
 

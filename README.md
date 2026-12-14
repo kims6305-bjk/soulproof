@@ -55,6 +55,7 @@ python3 -m soulproof review $W r1 --runner cmd \
 python3 -m soulproof score $W r1                             # gate + report.md
 ```
 After editing the prompt, rerun as `r2` and use `compare $W r1 r2 --by-family` for a before/after comparison on the same scenarios (includes per-reviewer-family tests; pool repeat rounds like `r1,r3`).
+Put both versions in front of a person: `human $W r2 --against r1` writes one offline page (20 blind pairs + 20 single replies); `human $W r2 --answers result.json` scores it and shows where the person and the reviewers disagree.
 Finally, `generate ... --final` runs a last check on the sealed set that has never been used.
 Procedure for coding agents: [`SKILL.md`](SKILL.md); design documents: [`PRD/`](PRD/).
 

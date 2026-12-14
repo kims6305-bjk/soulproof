@@ -52,7 +52,7 @@
  "writing_system": "[A-Za-z]",
  "rubric": "assets/rubric.en.md",
  "bot_name": "Yooseong",
-  "bank": "assets/bank.en.txt",
+ "bank": "assets/bank.en.txt",
  "known_good": [
   {
    "them": "hey",
@@ -267,5 +267,13 @@
    "facts",
    "know"
   ]
+ },
+ "moves": {
+  "asks-why": "what happened|what'?s wrong|what'?s going on|why do you (say|ask)|how come",
+  "either-or": "\\b(is it|are you|was it|do you)\\b[^.?!\\n]{2,50}\\bor\\b[^.?!\\n]{2,50}\\?",
+  "bounce-back": "\\b(what|how) about you\\b|\\band you\\s*\\?\\s*\\W{0,3}$",
+  "invite-more": "want to talk about it|tell me more|i'?m (here|listening)",
+  "soothe": "that sounds (really )?(hard|tough|rough)|sorry to hear|hang in there|be kind to yourself",
+  "steps": "\\bfirst\\b[^.\\n]{2,60}\\bthen\\b"
  }
 }

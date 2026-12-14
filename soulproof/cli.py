@@ -9,7 +9,7 @@ import tempfile
 import time
 
 from .common import EXIT, NAME, TAGLINE, USAGE, VERSION, Refuse, asset
-from . import custody, generate, lint, patch, report, review, scenarios, score
+from . import custody, generate, human, lint, patch, report, review, scenarios, score
 
 
 def _viol(s):
@@ -106,6 +106,29 @@ def cmd_compare(a):
         print("  %-8s %.1f%% -> %.1f%%  +%d/-%d  p=%.3f %s" % (
             f, 100 * r["rate_a"], 100 * r["rate_b"], len(r["improved"]), len(r["regressed"]), r["p"],
             "exceeds noise" if r["exceeds_noise"] else "within noise"))
+    return 0
+
+
+def cmd_human(a):
+    if a.answers:
+        r = human.score(a.W, a.round, a.answers)
+        p, s = r["pairs"], r["singles"]
+        if p["new_better"] + p["old_better"] + p["same"]:
+            print("pairs: %s better %d, %s better %d, same %d, p=%.3f -> %s" % (
+                a.round, p["new_better"], r["against"], p["old_better"], p["same"], p["p"], r["verdict"]))
+        if s["n"]:
+            print("singles: person agrees with reviewers on %d/%d, kappa=%s" % (
+                s["agree"], s["n"], "n/a" if s["kappa"] is None else "%.2f" % s["kappa"]))
+            for d in s["disagree"]:
+                print("  %s reviewers %s, person %s %s" % (d["sample"], d["ai"], d["person"], ",".join(d["why"])))
+        if r["reasons"]:
+            print("person's reasons: " + ", ".join("%s x%d" % kv for kv in r["reasons"]))
+        print("if the person disagrees with the gate, the person wins: put the reason into brief.md")
+        return 0
+    r = human.make(a.W, a.round, a.against, a.pairs, a.singles, a.seed)
+    print("page: %s (%d pairs, %d singles, check %s)" % (r["page"], r["pairs"], r["singles"], r["check_id"]))
+    print("send the page to a person; do not say which round is new. then: soulproof human %s %s --answers FILE"
+          % (a.W, a.round))
     return 0
 
 
@@ -277,6 +300,15 @@ def parser():
     s = add("gate", cmd_gate, "apply a preregistered adoption rule: ADOPT / KEEP / INVALID")
     s.add_argument("W")
     s.add_argument("--rule", required=True, help="prereg.json written before the rounds were scored")
+
+    s = add("human", cmd_human, "blind check page for a person (step 9), or --answers to score it")
+    s.add_argument("W")
+    s.add_argument("round")
+    s.add_argument("--against", help="earlier round for side-by-side pairs")
+    s.add_argument("--pairs", type=int, default=20)
+    s.add_argument("--singles", type=int, default=20, help="single replies (needs the round scored); 0 = none")
+    s.add_argument("--seed", type=int)
+    s.add_argument("--answers", help="JSON the person copied or saved (- = stdin)")
 
     s = add("demo", cmd_demo, "offline end-to-end demo (fake backend + fake reviewers)")
     s.add_argument("--out")

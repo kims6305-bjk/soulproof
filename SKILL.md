@@ -33,7 +33,8 @@ Work dir `W/` holds `lock.json`, `brief.md`, and one folder per round (`r1/`, `r
    - Holdout dry? It refuses with the count; use a smaller `--holdout` or `soulproof add W more.txt`.
 
 4. **Lint (free, no LLM).** `soulproof lint W r1` → stock closers, markdown, repeated phrases,
-   near-duplicate probe answers. Leads only; never the verdict.
+   near-duplicate probe answers, and *moves* (one habit in changing words: asks-why, either-or,
+   bounce-back, invite-more, soothe, steps; a lead at >= 20% of replies). Leads only; never the verdict.
 
 5. **Split for blind review.** At least two different model families:
    `soulproof split W r1 --families claude,codex`
@@ -135,7 +136,12 @@ Work dir `W/` holds `lock.json`, `brief.md`, and one folder per round (`r1/`, `r
 9. **Put it in front of a person.** Reviewers share blind spots. Every few patches, and before
    deploying, show a person ~20 pairs (same message, baseline vs candidate reply, sides shuffled,
    unlabeled) and count which reads more like a person. If the person disagrees with the gate,
-   the person wins and the disagreement goes into `brief.md`. (No helper yet; a shuffled table works.)
+   the person wins and the disagreement goes into `brief.md`.
+   `soulproof human W r3 --against r1` writes `r3/human/check.html` (one offline file, phone-friendly:
+   20 shuffled pairs + 20 single replies, half of them reviewer-passed; nothing on the page says which
+   round is which, the answer key is `key.json`). The person copies or saves the result JSON;
+   `soulproof human W r3 --answers FILE` prints new-vs-old (exact sign test), person-vs-reviewer
+   agreement (κ) with each disagreement, and the person's reasons. `--singles 0` if r3 is not scored.
 
 ## Other entry points
 
