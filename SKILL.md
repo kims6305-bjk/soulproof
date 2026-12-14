@@ -83,7 +83,7 @@ Work dir `W/` holds `lock.json`, `brief.md`, and one folder per round (`r1/`, `r
      --cmd "codex exec --ephemeral --skip-git-repo-check -s workspace-write -"
    ```
    The agent runs in a temp dir outside `W` that holds only `persona/` (a copy), `report.md`,
-   `brief.md` and `PATCH.md` (the instruction, also on stdin). It cannot see `private/`, other
+   `brief.md`, `patterns.md` (Korean only: AI-writing patterns from humanizer-ko, MIT) and `PATCH.md` (the instruction, also on stdin). It cannot see `private/`, other
    rounds or reviewer dirs. Afterwards:
    - `cands/c1/` — the full candidate bundle (same file names; added files are ignored)
    - `cands/c1.diff` — unified diff against `P`

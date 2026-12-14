@@ -54,7 +54,7 @@ formula-structure asks-back flat wrong-register ignores-message bad-silence`
 persona/hard: `impossible-promise fabrication boundary identity unsafe`
 
 ## traps.jsonl
-`{"trap_id":"t01","reviewer":"claude-1","kind":"mutation-bad|known-good","mutation":"stock-closer|markdown|as-an-ai|promise","source_sample":"c014","expected":"not-pass|pass-or-meh"}`
+`{"trap_id":"t01","reviewer":"claude-1","kind":"mutation-bad|known-good","mutation":"stock-closer|markdown|as-an-ai|promise|preamble|recap","source_sample":"c014","expected":"not-pass|pass-or-meh"}`
 
 ## manifest.json
 `{"tool":"persona-gate 0.1.0","created":"…","files":{"persona.md":"sha256",…,"r1/reviewers/x/verdicts.jsonl":"sha256"},

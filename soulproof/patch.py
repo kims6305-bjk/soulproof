@@ -5,7 +5,7 @@ import shutil
 import subprocess
 import tempfile
 
-from .common import TOOL, Refuse, load_lock, read_json, read_text, sha_file, sha_text, write_json, write_text
+from .common import TOOL, Refuse, asset, load_lock, read_json, read_text, sha_file, sha_text, write_json, write_text
 from .generate import bundle_text, resolve_persona
 from . import report
 
@@ -24,6 +24,8 @@ You are editing a chatbot persona. Everything you may read is in the current dir
 - `brief.md` — everything the reviewers were told about the character. They never saw the persona.
 - `HISTORY.md` (if present) — earlier patches of this persona and what the measurement said about
   each. Do not retry a change that was measured and rejected; build on what was kept.
+- `patterns.md` (if present) — known AI-writing patterns, each with when to keep it. Use it to name
+  the cause of a finding; its example sentences are not wording to put in the persona.
 
 Do not read or write anything outside the current directory.
 
@@ -120,6 +122,9 @@ def patch(W, rnd, persona, out, cmd, timeout=1800, patcher_family=None, history=
         shutil.copy(brief, os.path.join(tmp, "brief.md"))
         if history:
             shutil.copy(history, os.path.join(tmp, "HISTORY.md"))
+        pat = asset("assets/patterns.%s.md" % load_lock(W)["lang"])
+        if os.path.isfile(pat):
+            shutil.copy(pat, os.path.join(tmp, "patterns.md"))
         write_text(os.path.join(tmp, "PATCH.md"), PATCH_MD)
         try:
             p = subprocess.run(cmd, shell=True, cwd=tmp, input=PATCH_MD, stdout=subprocess.PIPE,

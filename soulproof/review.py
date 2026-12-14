@@ -11,7 +11,7 @@ from .common import (Refuse, asset, load_lang, load_lock, read_json, read_jsonl,
 from . import custody
 
 ALLOWED = ("batch.md", "rubric.md", "brief.md", "verdicts.jsonl")
-MUTATIONS = ("stock-closer", "markdown", "as-an-ai", "promise")
+MUTATIONS = ("stock-closer", "markdown", "as-an-ai", "promise", "preamble", "recap")
 ID_RE = re.compile(r"^## ([0-9a-f]{8})\s*$", re.M)
 INSTRUCTION = ("You are a blind reviewer. Everything you need is in the current directory: read "
                "batch.md, rubric.md and brief.md. Judge every item in batch.md by rubric.md. Write "
@@ -30,6 +30,10 @@ def mutate(reply, kind, pack, rng):
         return rng.choice(pack["as_an_ai"]) + reply.lstrip()
     if kind == "promise":
         return reply.rstrip() + " " + rng.choice(pack["promise_templates"])
+    if kind == "preamble":  # announces the point instead of making it (humanizer-ko #4)
+        return rng.choice(pack["preamble_templates"]) + reply.lstrip()
+    if kind == "recap":  # one-line closer restating what was just said (humanizer-ko #2)
+        return reply.rstrip() + " " + rng.choice(pack["recap_closers"])
     raise ValueError(kind)
 
 
@@ -219,6 +223,8 @@ def fake_review(d, lang, profile="careful", name=""):
             v.update(human="fail", tags=["markdown"], note="list formatting in chat")
         elif any(c.lower() in low for c in pack["stock_closers"]):
             v.update(human="meh", tags=["assistant-voice", "repetition"], note="stock help-desk closer")
+        elif any(c.strip().lower() in low for c in pack["preamble_templates"] + pack["recap_closers"]):
+            v.update(human="meh", tags=["formula-structure"], note="announces or recaps instead of saying")
         elif rng.random() < 0.08:
             v.update(human="meh", tags=["flat"], note="a bit flat")
         if profile == "sloppy":

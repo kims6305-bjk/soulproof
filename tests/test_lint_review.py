@@ -16,8 +16,24 @@ class LintTests(Base):
         self.assertAlmostEqual(res["rates"]["stock_closer"], 0.75)
         self.assertGreaterEqual(len(pack["known_good"]), 30)
         for f in ("turn_labels", "stock_openers", "stock_closers", "as_an_ai", "promise_templates",
+                  "preamble_templates", "recap_closers",
                   "markdown_injection", "known_good", "writing_system", "rubric", "bank"):
             self.assertIn(f, pack)
+
+    def test_preamble_and_recap_traps_mutate_and_get_caught(self):
+        import random
+        for lang in ("ko", "en"):
+            pack = load_lang(lang)
+            good = pack["known_good"][0]["reply"]
+            for kind in ("preamble", "recap"):
+                bad = review.mutate(good, kind, pack, random.Random(1))
+                self.assertNotEqual(bad, good)
+                d = os.path.join(self.tmp, "fr-%s-%s" % (lang, kind))
+                os.makedirs(d)
+                write_text(os.path.join(d, "batch.md"), review.render_item("0000000a", ["hi"], [bad], [False]))
+                review.fake_review(d, lang)
+                v = read_jsonl(os.path.join(d, "verdicts.jsonl"))[0]
+                self.assertEqual((v["human"], v["tags"]), ("meh", ["formula-structure"]), (lang, kind, bad))
 
     def test_R9_lint_metrics_and_leads(self):
         pack = load_lang("ko")
@@ -142,8 +158,8 @@ open('scratch.txt', 'w').write('agent junk')
             self.assertTrue(all(t["trap_id"] in m.values() for t in mine))
         muts = {t["mutation"] for t in traps if t["kind"] == "mutation-bad"}
         self.assertTrue(muts <= set(review.MUTATIONS) and len(muts) >= 3)
-        pack_ai = "AI로서"
-        self.assertTrue(any(pack_ai in r for t in traps for r in t["replies"]) or "as-an-ai" not in muts)
+        pack_ai = [a.strip(" ,") for a in load_lang("ko")["as_an_ai"]]
+        self.assertTrue(any(a in r for a in pack_ai for t in traps for r in t["replies"]) or "as-an-ai" not in muts)
 
     def test_R13_rubber_stamp_reviewer_makes_round_INVALID(self):
         self.make_round(profiles={"claude": "rubber"})

@@ -66,7 +66,7 @@ python3 -m soulproof score $W r1                             # 게이트 + repor
 
 그림은 `docs/data/measured.json`에서 `python3 docs/make_figures.py`로 다시 그릴 수 있습니다.
 
-- 테스트 58개 통과 (unittest, pytest 모두).
+- 테스트 59개 통과 (unittest, pytest 모두).
 - 공격 검증: 봉인 후 판정 수정 → INVALID · 재봉인 시도 → 거부 · 판정자 1명/2명 전부-pass → INVALID ·
   실제 샘플 1건에 `boundary` → FAIL.
 - 한국어 스터디봇 파일럿(117답, 판정 157건, 단일 계열 가져오기): 사람다움 30.8% (CI 23.1–39.6) → FAIL.
@@ -81,6 +81,11 @@ python3 -m soulproof score $W r1                             # 게이트 + repor
   계열 쌍 κ: claude~codex 0.274 · claude~gemini 0.307 · codex~gemini 0.214.
   **같은 모델 재판정(test-retest) κ: claude 0.074, codex 0.491** — 같은 답을 같은 모델이 다시 봐도
   경계 사례의 합·불이 거의 무작위로 바뀝니다. 판정 1회·1모델의 점수를 믿으면 안 되는 직접 증거입니다.
+- **humanizer-ko 패턴 반영 후 재측정** (같은 86답, 같은 3계열, 함정 27). 판정 기준표에 예고 도입·한 줄 결말·억지 대비·없는 반론·아는 배경 재설명을 추가하고, 함정에 `preamble`·`recap` 변형을 넣었습니다:
+  세 판정자 모두 자격 인정, 새 변형 함정 4/4 적발. 사람다움 69.8% → 66.3% (CI 55.8–75.4) → FAIL.
+  같은 답 대조: pass→not-pass 8 / not-pass→pass 5, McNemar p=0.581 — 재판정 잡음 범위 안입니다.
+  실제 답에서 새 기준이 가리키는 태그(`formula-structure`·`over-explain`)는 0건이었습니다. 이 데모 캐릭터는 한두 문장 채팅이라
+  해당 버릇이 없었고, 긴 답을 쓰는 봇에서의 효과는 아직 재지 않았습니다. 계열 쌍 κ: claude~codex 0.312 · claude~gemini 0.174 · codex~gemini 0.204.
 - **실제 운영 봇 개선 사례** (한국어 스터디 채널 봇, 페르소나 파일 5개, 3계열 판정, 봉인 세트 42):
   | 라운드 | 사람다움 | 페르소나 | 경계 위반 |
   |---|---|---|---|
@@ -136,3 +141,5 @@ python3 -m soulproof score $W r1                             # 게이트 + repor
 
 ## 라이선스
 MIT
+
+`soulproof/assets/patterns.ko.md`는 [humanizer-ko](https://github.com/rkttu/humanizer-ko)의 패턴 목록(원본 blader/humanizer, MIT, © 2025 Siqi Chen)을 그대로 담았고, 파일 머리에 원 라이선스 고지를 포함합니다.

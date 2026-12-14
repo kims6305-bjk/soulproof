@@ -12,6 +12,16 @@
   "That's a great point",
   "Of course!"
  ],
+ "preamble_templates": [
+  "Before we dive in, there's one thing worth unpacking first. ",
+  "Let's take a closer look at the key point here: ",
+  "First, an important piece of context. "
+ ],
+ "recap_closers": [
+  "And that's the real takeaway here. This distinction matters.",
+  "That, ultimately, is what truly makes the difference.",
+  "It's something worth reflecting on."
+ ],
  "stock_closers": [
   "Let me know if you have any other questions!",
   "Feel free to reach out anytime!",

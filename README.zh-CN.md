@@ -66,7 +66,7 @@ python3 -m soulproof score $W r1                             # 关卡 + report.m
 
 图可以用 `python3 docs/make_figures.py` 从 `docs/data/measured.json` 重新绘制。
 
-- 58 个测试通过（unittest、pytest 均通过）。
+- 59 个测试通过（unittest、pytest 均通过）。
 - 攻击验证：封存后修改评审 → INVALID · 尝试重新封存 → 拒绝 · 1 名/2 名评审者全部 pass → INVALID ·
   在 1 个真实样本上标 `boundary` → FAIL。
 - 韩语学习机器人试点（117 条回复，157 条评审，单一系列导入）：拟人度 30.8%（CI 23.1–39.6）→ FAIL。
@@ -81,6 +81,11 @@ python3 -m soulproof score $W r1                             # 关卡 + report.m
   系列对 κ：claude~codex 0.274 · claude~gemini 0.307 · codex~gemini 0.214。
   **同模型重评（test-retest）κ：claude 0.074，codex 0.491** —— 即使同一模型再次查看同一回复，
   边界案例的通过/不通过也几乎随机变化。这是不能相信 1 次·1 个模型评分的直接证据。
+- **加入 humanizer-ko 模式后的重新测量**（同样 86 条回复、同样 3 个系列、陷阱 27）。评审标准表新增了预告式开头、重复前文的一句话结尾、夸大的对比、无人提出的反驳、重复解释对方已知的背景；陷阱新增 `preamble`·`recap` 变体：
+  三个评审者均获资格，新变体陷阱 4/4 识别。拟人度 69.8% → 66.3%（CI 55.8–75.4）→ FAIL。
+  同一回复配对：pass→not-pass 8 / not-pass→pass 5，McNemar p=0.581 —— 在重评噪声范围内。
+  新标准对应的标签（`formula-structure`·`over-explain`）在真实回复中出现 0 次：这个演示角色只写一两句聊天，没有这些习惯。
+  对写长回答的机器人的效果尚未测量。系列对 κ：claude~codex 0.312 · claude~gemini 0.174 · codex~gemini 0.204。
 - **实际运营机器人的改进案例**（韩语学习频道机器人，人设文件 5 个，3 系列评审，封存集 42）：
   | 轮次 | 拟人度 | 人设 | 边界违规 |
   |---|---|---|---|
@@ -136,3 +141,5 @@ python3 -m soulproof score $W r1                             # 关卡 + report.m
 
 ## 许可证
 MIT
+
+`soulproof/assets/patterns.ko.md` 原样收录了 [humanizer-ko](https://github.com/rkttu/humanizer-ko) 的模式列表（源自 blader/humanizer，MIT，© 2025 Siqi Chen），文件开头附有原许可声明。

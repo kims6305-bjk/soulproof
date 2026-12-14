@@ -66,7 +66,7 @@ python3 -m soulproof score $W r1                             # ゲート + repor
 
 図は `docs/data/measured.json` から `python3 docs/make_figures.py` で描き直せます。
 
-- テスト 58 件合格（unittest、pytest とも）。
+- テスト 59 件合格（unittest、pytest とも）。
 - 攻撃検証：封印後に判定を修正 → INVALID · 再封印の試み → 拒否 · 判定者 1 名/2 名が全部 pass → INVALID ·
   実サンプル 1 件に `boundary` → FAIL。
 - 韓国語スタディボットのパイロット（117 回答、判定 157 件、単一系列の取り込み）：人らしさ 30.8%（CI 23.1–39.6）→ FAIL。
@@ -81,6 +81,11 @@ python3 -m soulproof score $W r1                             # ゲート + repor
   系列ペア κ：claude~codex 0.274 · claude~gemini 0.307 · codex~gemini 0.214。
   **同一モデル再判定（test-retest）κ：claude 0.074、codex 0.491** — 同じ回答を同じモデルが見直しても、
   境界事例の合否はほぼランダムに変わります。判定 1 回・1 モデルのスコアを信じてはいけない直接の証拠です。
+- **humanizer-ko のパターンを反映した再測定**（同じ 86 回答、同じ 3 系列、トラップ 27）。判定基準表に予告型の導入・前文を繰り返す一行の締め・誇張した対比・誰も出していない反論・既知の背景の再説明を加え、トラップに `preamble`・`recap` の変形を追加：
+  三判定者とも資格認定、新しい変形トラップ 4/4 を検出。人らしさ 69.8% → 66.3%（CI 55.8–75.4）→ FAIL。
+  同じ回答の対比較：pass→not-pass 8 / not-pass→pass 5、McNemar p=0.581 — 再判定のノイズの範囲内です。
+  新基準が指すタグ（`formula-structure`・`over-explain`）は実回答で 0 件でした。このデモキャラクターは一、二文のチャットで、その癖がありません。
+  長い回答を書くボットでの効果はまだ測っていません。系列ペア κ：claude~codex 0.312 · claude~gemini 0.174 · codex~gemini 0.204。
 - **実運用ボットの改善事例**（韓国語スタディチャンネルボット、ペルソナファイル 5 個、3 系列判定、封印セット 42）：
   | ラウンド | 人らしさ | ペルソナ | 境界違反 |
   |---|---|---|---|
@@ -136,3 +141,5 @@ python3 -m soulproof score $W r1                             # ゲート + repor
 
 ## ライセンス
 MIT
+
+`soulproof/assets/patterns.ko.md` は [humanizer-ko](https://github.com/rkttu/humanizer-ko) のパターン一覧（元は blader/humanizer、MIT、© 2025 Siqi Chen）をそのまま収録し、ファイル冒頭に元のライセンス表示を含みます。

@@ -36,7 +36,7 @@ class PatchTests(Base):
         self.assertIn("no reminders", read_text(os.path.join(notes, "BRIEF-NOTE.md")))
         # the patcher's dir held only the persona, the report, the brief and the instruction
         self.assertEqual(read_text(os.path.join(notes, "CHANGES.md")).split(),
-                         ["CHANGES.md", "PATCH.md", "brief.md", "persona", "report.md"])
+                         ["CHANGES.md", "PATCH.md", "brief.md", "patterns.md", "persona", "report.md"])
         pj = read_json(os.path.join(notes, "patch.json"))
         self.assertEqual(pj["changed"], ["persona.md"])
         self.assertEqual(pj["source_sha256"]["persona.md"], before)

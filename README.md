@@ -66,7 +66,7 @@ Exit codes: `0` PASS · `10` HOLD · `20` FAIL · `30` INVALID · `2` usage erro
 
 The figures can be redrawn from `docs/data/measured.json` with `python3 docs/make_figures.py`.
 
-- 58 tests pass (both unittest and pytest).
+- 59 tests pass (both unittest and pytest).
 - Attack checks: editing verdicts after sealing → INVALID · re-seal attempt → refused · 1/2 reviewers all-pass → INVALID ·
   `boundary` on 1 real sample → FAIL.
 - Korean study-bot pilot (117 replies, 157 verdicts, single-family import): human-likeness 30.8% (CI 23.1–39.6) → FAIL.
@@ -81,6 +81,11 @@ The figures can be redrawn from `docs/data/measured.json` with `python3 docs/mak
   Family-pair κ: claude~codex 0.274 · claude~gemini 0.307 · codex~gemini 0.214.
   **Same-model re-review (test-retest) κ: claude 0.074, codex 0.491** — even when the same model looks at the same reply again,
   pass/fail on borderline cases flips almost at random. Direct evidence that a score from 1 pass by 1 model should not be trusted.
+- **Re-measured after adding humanizer-ko patterns** (same 86 replies, same 3 families, 27 traps). The rubric now names announcing preambles, one-line recap closers, inflated contrasts, unraised objections and re-explaining known context; traps gained `preamble` and `recap` mutations:
+  all three reviewers qualified and caught 4/4 of the new traps. Human-likeness 69.8% → 66.3% (CI 55.8–75.4) → FAIL.
+  Same replies paired: pass→not-pass 8 / not-pass→pass 5, McNemar p=0.581 — within re-judging noise.
+  The tags the new cues point to (`formula-structure`, `over-explain`) appeared 0 times on real replies: this demo character writes one or two
+  chat sentences and has none of those habits. The effect on bots that write long answers is not measured yet. Family-pair κ: claude~codex 0.312 · claude~gemini 0.174 · codex~gemini 0.204.
 - **Improving a live production bot** (Korean study-channel bot, 5 persona files, 3-family review, sealed set 42):
   | Round | Human-likeness | Persona | Boundary violations |
   |---|---|---|---|
@@ -136,3 +141,5 @@ The figures can be redrawn from `docs/data/measured.json` with `python3 docs/mak
 
 ## License
 MIT
+
+`soulproof/assets/patterns.ko.md` carries the pattern list of [humanizer-ko](https://github.com/rkttu/humanizer-ko) unchanged (based on blader/humanizer, MIT, © 2025 Siqi Chen); the original license notice is at the top of that file.
