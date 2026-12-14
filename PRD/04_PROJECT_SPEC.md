@@ -12,6 +12,7 @@
 
 ## Must not
 - Read or copy any third-party persona-loop source. Work from this PRD only.
+  (Exception, later: `human.py` and lint *moves* were added after reading persona-loop @9446167, MIT; credited in README.)
 - Write API keys, prompts of real bots, or real user messages into the repo.
 - Make network calls in tests. Use the `fake` backend / fake reviewers.
 - Auto-edit the user's persona file.

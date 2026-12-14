@@ -143,4 +143,6 @@ python3 -m soulproof score $W r1                             # 게이트 + repor
 ## 라이선스
 MIT
 
+`human` 사람 블라인드 확인 단계와 lint의 *moves*(같은 버릇을 다른 말로) 아이디어는 [persona-loop](https://github.com/Eas00000n/persona-loop) @9446167 (MIT, © 2026 Eas0n)를 따랐습니다. 코드와 한국어 패턴은 따로 작성했고, 영어 패턴 문구는 원본과 비슷합니다.
+
 `soulproof/assets/patterns.ko.md`는 [humanizer-ko](https://github.com/rkttu/humanizer-ko)의 패턴 목록(원본 blader/humanizer, MIT, © 2025 Siqi Chen)을 그대로 담았고, 파일 머리에 원 라이선스 고지를 포함합니다.

@@ -143,4 +143,6 @@ The figures can be redrawn from `docs/data/measured.json` with `python3 docs/mak
 ## License
 MIT
 
+The `human` blind-check step and the lint's *moves* idea (one habit in changing words) follow [persona-loop](https://github.com/Eas00000n/persona-loop) @9446167 (MIT, © 2026 Eas0n); soulproof's code and Korean patterns were written separately, the English move phrases resemble theirs.
+
 `soulproof/assets/patterns.ko.md` carries the pattern list of [humanizer-ko](https://github.com/rkttu/humanizer-ko) unchanged (based on blader/humanizer, MIT, © 2025 Siqi Chen); the original license notice is at the top of that file.
